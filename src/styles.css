@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+:root {
+  --bg-main: #f5efe6;
+  --bg-soft: #ede2d2;
+  --bg-card: #fffaf3;
+  --bg-dark-wood: #5c3b2e;
+  --bg-deep-wood: #3e2720;
+  --wood-light: #d8b08c;
+  --wood-medium: #b07a52;
+  --wood-rich: #8a5a3b;
+  --wood-dark: #6b422b;
+  --wood-burnt: #4a2c22;
+  --text-main: #3b2a22;
+  --text-soft: #6a5143;
+  --text-muted: #8a7568;
+  --text-light: #f7f1e8;
+  --text-accent: #7a4b2f;
+  --border-light: #d9c2ad;
+  --border-main: #b99272;
+  --border-dark: #7a553d;
+  --accent-brass: #b08d57;
+  --accent-gold-soft: #c9a66b;
+  --accent-olive: #7b7a58;
+  --accent-clay: #a2674b;
+  --success: #6f8b5d;
+  --warning: #b98b4d;
+  --danger: #9b5c4c;
+  --shadow-soft: 0 4px 12px rgba(62, 39, 32, 0.1);
+  --shadow-medium: 0 8px 24px rgba(62, 39, 32, 0.16);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --font-display: "Georgia", "Times New Roman", serif;
+  --font-body: "Segoe UI", sans-serif;
+}
+
+.dark {
+  --bg-main: #201613;
+  --bg-soft: #2c1f1a;
+  --bg-card: #2a1c17;
+  --bg-dark-wood: #8a5a3b;
+  --bg-deep-wood: #f4e8d9;
+  --text-main: #f7f1e8;
+  --text-soft: #d9c8bb;
+  --text-muted: #b49b8b;
+  --text-light: #1e1613;
+  --border-light: rgba(217, 194, 173, 0.2);
+  --border-main: #8a5a3b;
+  --border-dark: #d8b08c;
+  --shadow-soft: 0 10px 28px rgba(0, 0, 0, 0.32);
+  --shadow-medium: 0 16px 40px rgba(0, 0, 0, 0.42);
+}
+
+@theme {
+  --color-bg-main: var(--bg-main);
+  --color-bg-soft: var(--bg-soft);
+  --color-bg-card: var(--bg-card);
+  --color-bg-dark-wood: var(--bg-dark-wood);
+  --color-bg-deep-wood: var(--bg-deep-wood);
+  --color-wood-light: var(--wood-light);
+  --color-wood-medium: var(--wood-medium);
+  --color-wood-rich: var(--wood-rich);
+  --color-wood-dark: var(--wood-dark);
+  --color-wood-burnt: var(--wood-burnt);
+  --color-text-main: var(--text-main);
+  --color-text-soft: var(--text-soft);
+  --color-text-muted: var(--text-muted);
+  --color-text-light: var(--text-light);
+  --color-text-accent: var(--text-accent);
+  --color-border-light: var(--border-light);
+  --color-border-main: var(--border-main);
+  --color-border-dark: var(--border-dark);
+  --color-accent-brass: var(--accent-brass);
+  --color-accent-gold-soft: var(--accent-gold-soft);
+  --color-accent-olive: var(--accent-olive);
+  --color-accent-clay: var(--accent-clay);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --radius-card-sm: var(--radius-sm);
+  --radius-card-md: var(--radius-md);
+  --radius-card-lg: var(--radius-lg);
+}
+
+@layer base {
+  * {
+    @apply border-border-light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-bg-main text-text-main font-body antialiased;
+    background-image:
+      radial-gradient(circle at top left, rgba(201, 166, 107, 0.18), transparent 26%),
+      radial-gradient(circle at bottom right, rgba(122, 122, 88, 0.1), transparent 24%);
+  }
+
+  @media (pointer: fine) {
+    body,
+    a,
+    button,
+    input,
+    select,
+    textarea {
+      cursor: none;
+    }
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--accent-gold-soft) 75%, white);
+    color: var(--bg-deep-wood);
+  }
+}
+
+@utility panel {
+  @apply rounded-[var(--radius-lg)] border border-border-light bg-bg-card/90 backdrop-blur-sm;
+  box-shadow: var(--shadow-soft);
+}
+
+@utility panel-strong {
+  @apply rounded-[var(--radius-lg)] border border-border-main/40 bg-linear-to-br from-bg-card to-bg-soft;
+  box-shadow: var(--shadow-medium);
+}
+
+@utility page-shell {
+  @apply min-h-screen bg-bg-main text-text-main;
+}
+
+@utility shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  background-size: 220% 100%;
+  animation: shimmer 1.4s infinite linear;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 220% 0;
+  }
+  100% {
+    background-position: -220% 0;
+  }
+}

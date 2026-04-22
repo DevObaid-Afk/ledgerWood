@@ -1,0 +1,9 @@
+{
+  "name": "Ledgerwood",
+  "short_name": "Ledgerwood",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5efe6",
+  "theme_color": "#5c3b2e",
+  "icons": []
+}
